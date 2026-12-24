@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0a1020;
+  --color-panel: #121a2e;
+  --color-line: #232e4a;
+  --color-volt: #3ee67e;
+  --color-muted: #93a0bd;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body { @apply bg-night text-white antialiased; font-variant-numeric: tabular-nums; }
+.card { @apply rounded-2xl border border-line bg-panel p-4; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-volt px-4 py-2 font-semibold text-night transition hover:brightness-110 disabled:opacity-50; }
+.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line px-4 py-2 font-medium transition hover:border-volt disabled:opacity-50; }
+.input { @apply w-full rounded-xl border border-line bg-night px-3 py-2 outline-none focus:border-volt; }
+.th { @apply px-2 py-2 text-right text-xs font-medium uppercase text-muted first:text-left; }
+.td { @apply px-2 py-2 text-right first:text-left; }
+:focus-visible { outline: 2px solid var(--color-volt); outline-offset: 2px; }

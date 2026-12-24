@@ -1,0 +1,4 @@
+-r requirements.txt
+daphne==4.2.3
+requests==2.34.2
+websockets==17.4

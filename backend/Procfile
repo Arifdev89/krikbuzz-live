@@ -1,0 +1,2 @@
+web: RUN_WORKER=false bash start.sh
+worker: celery -A config worker --loglevel=warning --concurrency=2

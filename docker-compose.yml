@@ -1,0 +1,33 @@
+# Local stack: MySQL + Redis + API. Run the frontend with `npm run dev`.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: krikbuzz
+      MYSQL_USER: krik
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u krik -p$$MYSQL_PASSWORD"]
+      interval: 5s
+      retries: 30
+    volumes: [mysqldata:/var/lib/mysql]
+  redis:
+    image: redis:7-alpine
+  api:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY}
+      DB_HOST: mysql
+      DB_PASSWORD: ${DB_PASSWORD}
+      REDIS_URL: redis://redis:6379/0
+      SECURE_SSL_REDIRECT: "false"
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
+volumes:
+  mysqldata:

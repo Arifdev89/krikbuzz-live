@@ -1,0 +1,39 @@
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+staticfiles/
+*.log
+.DS_Store
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.bak
+
+# Python environment
+backend/venv/
+backend/.venv/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Generated files
+__pycache__/
+*.pyc
+node_modules/
+dist/
+staticfiles/
+
+# Redis persistence files
+*.rdb
+*.aof
