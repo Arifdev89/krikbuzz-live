@@ -20,15 +20,41 @@ updates over WebSocket with replay, over predictions and a leaderboard, moderate
 
 ## Architecture
 
-```
- React (Vite, PWA) â”€â”€RESTâ”€â”€â–¶ â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ ASGI instance (Uvicorn) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-        â–²                    â”‚ Django REST API â”‚ Channels consumer â”‚ Simulator â”‚
-        â””â”€â”€â”€â”€â”€â”€WebSocketâ”€â”€â”€â”€â”€â”¤                 â””â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”˜
-                             â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”‚â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”‚â”€â”€â”€â”€â”€â”˜
-                                    â–¼                  â–¼                â–¼
-                                 MySQL 8   â—€â”€â”€  Redis (Pub/Sub, leader lock, cache,
-                                    â–²                  rate limits, Celery broker)
-                                    â”‚                  â”‚
-                                    â””â”€â”€â”€â”€ Celery worker â”˜ â”€â”€â–¶ Groq API
+
+## Architecture
+
+```mermaid
+flowchart TB
+    U["Users — Desktop / Mobile"]
+    PWA["React + Vite PWA"]
+
+    subgraph BACKEND["Django ASGI — Uvicorn"]
+        API["REST API"]
+        WS["WebSocket — Django Channels"]
+        SIM["Live Cricket Simulator"]
+        AUTH["Authentication"]
+        AI["AI Services"]
+    end
+
+    DB[("MySQL 8 — Persistent Database")]
+    REDIS[("Redis — Pub/Sub, Cache, Locks")]
+    CELERY["Celery Worker"]
+    GROQ["Groq AI API"]
+
+    U --> PWA
+    PWA -->|"HTTPS"| API
+    PWA <-->|"WebSocket"| WS
+
+    API --> AUTH
+    API <--> DB
+    SIM -->|"Save match data"| DB
+    SIM -->|"Publish live events"| REDIS
+    WS <-->|"Live events"| REDIS
+
+    API -->|"Background jobs"| REDIS
+    REDIS --> CELERY
+    CELERY --> AI
+    AI <--> GROQ
+    AI --> DB
 ```
 
