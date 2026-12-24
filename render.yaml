@@ -1,11 +1,9 @@
-# Render Blueprint: API + worker in one Docker web service, plus Redis (Key Value).
-# MySQL is external (Aiven, Railway, etc.); enter its details when prompted.
-services:
+﻿services:
   - type: web
     name: krikbuzz-api
     runtime: docker
-    rootDir: backend
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
     healthCheckPath: /api/health
     envVars:
       - key: SECRET_KEY
@@ -39,6 +37,7 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
+
   - type: keyvalue
     name: krikbuzz-redis
     ipAllowList: []
